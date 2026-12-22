@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     
     <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+
+    <!-- What the page may load: its own files, Members' portraits from Parliament's API, and Cloudflare Web Analytics. Never allow inline script here -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; img-src 'self' data: https://members-api.parliament.uk; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'">
+
     {% if layout == "parliament.html" %}
         {% if endDate == false %}
             {% assign startDate = parliament.startDate | prettyDate %}
