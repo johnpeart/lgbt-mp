@@ -34,8 +34,10 @@ jobs:
           node-version: latest
           check-latest: true
 
+      # Install scripts are skipped so no third-party package runs one in a job
+      # that can publish the site. Nothing here needs them.
       - name: Install dependencies
-        run: npm install
+        run: npm ci --ignore-scripts
       
       - name: Setup Pages
         id: pages
