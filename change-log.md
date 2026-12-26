@@ -1,9 +1,3 @@
----
-layout: 'page.html'
-title: Change log
-excerpt: This page explains all the changes that have been made to this dataset and website.
----
-
 ## 5 July 2026
 
 3 additional MPs were added to the dataset:
