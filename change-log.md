@@ -3,7 +3,7 @@
 3 additional MPs were added to the dataset:
 
 - Samantha Niblett (Labour)
-- Kirst McNeil (Labour)
+- Kirsty McNeill (Labour)
 - David Williams (Labour)
 
 ## 15 February 2025
