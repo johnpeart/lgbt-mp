@@ -5,7 +5,8 @@ on:
     branches:
       - main
 
-  # Allows you to run this workflow manually from the Actions tab
+  # Lets johnpeart/lgbt-mp-site start a deployment when the code changes, and
+  # allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
@@ -25,8 +26,20 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      # The code that builds the site is in a private repository. The key can only
+      # read it, and isn't kept for the later steps, which run npm packages.
+      - name: Checkout the site
         uses: actions/checkout@v7
+        with:
+          repository: johnpeart/lgbt-mp-site
+          ssh-key: ${{ secrets.SITE_DEPLOY_KEY }}
+          persist-credentials: false
+
+      - name: Checkout the dataset
+        uses: actions/checkout@v7
+        with:
+          path: data
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
